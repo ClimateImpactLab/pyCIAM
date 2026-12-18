@@ -542,6 +542,7 @@ def calc_costs(
             * landrent0.rename(year="at").sel(at=RH_heights_p.at)
             / 2
             * inputs.length
+            / 1000  # width in m times length in km gives 1000 times the area in km2
         ).sel(at=at).drop("at")
     else:
         protection = protection + (
@@ -550,6 +551,7 @@ def calc_costs(
             * landrent0
             / 2
             * inputs.length
+            / 1000  # width in m times length in km gives 1000 times the area in km2
         )
 
     # WETLANDS
