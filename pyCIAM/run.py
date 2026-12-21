@@ -536,6 +536,9 @@ def calc_costs(
         landrent0 = landrent0.isel(elev=0, drop=True)
 
     if diaz_fixed_vars_for_onetime_cost:
+        # Units bug kept to replicate Diaz (2016): a width in m times a length in km is
+        # read as km2, so this term is 1000 times too large. The branch below divides
+        # by 1000.
         protection = protection + (
             inputs.wall_width2height
             * RH_heights_p
@@ -550,6 +553,7 @@ def calc_costs(
             * landrent0
             / 2
             * inputs.length
+            / 1000  # width in m times length in km gives 1000 times the area in km2
         )
 
     # WETLANDS
